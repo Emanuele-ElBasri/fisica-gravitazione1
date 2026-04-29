@@ -327,6 +327,7 @@
             height: 60px;
             cursor: grab;
             user-select: none;
+            touch-action: none;
             z-index: 10;
             filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.3));
             transition: transform 0.2s;
@@ -335,6 +336,7 @@
         .astronaut svg {
             width: 100%;
             height: 100%;
+            pointer-events: none;
         }
 
         .astronaut:hover {
@@ -344,6 +346,11 @@
         .astronaut.dragging {
             cursor: grabbing;
             opacity: 0.7;
+            transition: none;
+        }
+
+        #canvas.drag-over {
+            box-shadow: inset 0 0 0 4px #b8860b, inset 0 2px 10px rgba(0,0,0,0.1), 0 4px 15px rgba(0,0,0,0.2);
         }
 
         @media (max-width: 768px) {
@@ -410,7 +417,7 @@
 
             <div class="canvas-container" style="position: relative;">
                 <canvas id="canvas"></canvas>
-                <div class="astronaut" id="astronaut" draggable="true"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 290.516 290.516" xml:space="preserve"><g><g><rect x="112.458" y="149.941" style="fill:#F9BA48;" width="65.599" height="32.8"/><path style="fill:#F9BA48;" d="M176.69,37.485c6.682,7.46,10.74,17.314,10.74,28.114c0,23.292-18.879,42.171-42.171,42.171s-42.171-18.879-42.171-42.171c0-10.8,4.062-20.654,10.74-28.114H176.69z"/><path style="fill:#333333;" d="M229.6,201.484v-56.228c0-19.605-13.467-36.08-31.624-40.784c8.055-10.894,12.881-24.314,12.881-38.872c0-36.174-29.426-65.6-65.599-65.6S79.659,29.426,79.659,65.599c0,14.558,4.826,27.978,12.881,38.872c-18.157,4.704-31.624,21.179-31.624,40.784v56.228c0,19.08,14.338,34.843,32.8,37.162v7.474c-16.353,5.81-28.114,21.39-28.114,39.711v4.686h159.313v-4.686c0-18.316-11.761-33.901-28.114-39.711v-7.474C215.262,236.326,229.6,220.564,229.6,201.484z M196.8,229.176v-18.321h21.788C215.224,220.33,206.936,227.461,196.8,229.176z M145.258,9.371c31.005,0,56.228,25.223,56.228,56.228s-25.223,56.228-56.228,56.228S89.03,96.604,89.03,65.599S114.253,9.371,145.258,9.371z M71.927,210.855h21.788v18.321C83.581,227.461,75.292,220.33,71.927,210.855z M107.773,253.026c11.119,0,20.94,5.571,26.877,14.057H80.896C86.833,258.597,96.654,253.026,107.773,253.026z M75.306,281.14c0.23-1.607,0.609-3.163,1.064-4.686h62.807c0.455,1.523,0.834,3.078,1.064,4.686H75.306z M150.276,281.14c0.23-1.607,0.609-3.163,1.064-4.686h62.807c0.454,1.523,0.834,3.078,1.064,4.686H150.276z M209.62,267.083h-53.754c5.937-8.486,15.758-14.057,26.877-14.057S203.684,258.597,209.62,267.083z M182.743,243.655c-13.274,0-25.064,6.227-32.8,15.847v-48.647h-9.371v48.647c-7.736-9.62-19.525-15.847-32.8-15.847c-1.584,0-3.144,0.103-4.686,0.276v-93.99h-9.371v51.542H70.287v-56.228c0-16.92,12.881-30.883,29.351-32.617c11.817,11.466,27.894,18.56,45.62,18.56s33.802-7.094,45.62-18.56c16.47,1.734,29.351,15.697,29.351,32.617v56.228H196.8v-51.542h-9.371v93.99C185.888,243.758,184.327,243.655,182.743,243.655z"/><rect x="131.201" y="163.998" style="fill:#333333;" width="28.114" height="9.371"/><rect x="112.458" y="192.112" style="fill:#333333;" width="9.371" height="9.371"/><rect x="149.944" y="46.857" style="fill:#333333;" width="9.371" height="9.371"/><rect x="117.144" y="46.857" style="fill:#333333;" width="23.428" height="9.371"/></g></g></svg></div>
+                <div class="astronaut" id="astronaut"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 290.516 290.516" xml:space="preserve"><g><g><rect x="112.458" y="149.941" style="fill:#F9BA48;" width="65.599" height="32.8"/><path style="fill:#F9BA48;" d="M176.69,37.485c6.682,7.46,10.74,17.314,10.74,28.114c0,23.292-18.879,42.171-42.171,42.171s-42.171-18.879-42.171-42.171c0-10.8,4.062-20.654,10.74-28.114H176.69z"/><path style="fill:#333333;" d="M229.6,201.484v-56.228c0-19.605-13.467-36.08-31.624-40.784c8.055-10.894,12.881-24.314,12.881-38.872c0-36.174-29.426-65.6-65.599-65.6S79.659,29.426,79.659,65.599c0,14.558,4.826,27.978,12.881,38.872c-18.157,4.704-31.624,21.179-31.624,40.784v56.228c0,19.08,14.338,34.843,32.8,37.162v7.474c-16.353,5.81-28.114,21.39-28.114,39.711v4.686h159.313v-4.686c0-18.316-11.761-33.901-28.114-39.711v-7.474C215.262,236.326,229.6,220.564,229.6,201.484z M196.8,229.176v-18.321h21.788C215.224,220.33,206.936,227.461,196.8,229.176z M145.258,9.371c31.005,0,56.228,25.223,56.228,56.228s-25.223,56.228-56.228,56.228S89.03,96.604,89.03,65.599S114.253,9.371,145.258,9.371z M71.927,210.855h21.788v18.321C83.581,227.461,75.292,220.33,71.927,210.855z M107.773,253.026c11.119,0,20.94,5.571,26.877,14.057H80.896C86.833,258.597,96.654,253.026,107.773,253.026z M75.306,281.14c0.23-1.607,0.609-3.163,1.064-4.686h62.807c0.455,1.523,0.834,3.078,1.064,4.686H75.306z M150.276,281.14c0.23-1.607,0.609-3.163,1.064-4.686h62.807c0.454,1.523,0.834,3.078,1.064,4.686H150.276z M209.62,267.083h-53.754c5.937-8.486,15.758-14.057,26.877-14.057S203.684,258.597,209.62,267.083z M182.743,243.655c-13.274,0-25.064,6.227-32.8,15.847v-48.647h-9.371v48.647c-7.736-9.62-19.525-15.847-32.8-15.847c-1.584,0-3.144,0.103-4.686,0.276v-93.99h-9.371v51.542H70.287v-56.228c0-16.92,12.881-30.883,29.351-32.617c11.817,11.466,27.894,18.56,45.62,18.56s33.802-7.094,45.62-18.56c16.47,1.734,29.351,15.697,29.351,32.617v56.228H196.8v-51.542h-9.371v93.99C185.888,243.758,184.327,243.655,182.743,243.655z"/><rect x="131.201" y="163.998" style="fill:#333333;" width="28.114" height="9.371"/><rect x="112.458" y="192.112" style="fill:#333333;" width="9.371" height="9.371"/><rect x="149.944" y="46.857" style="fill:#333333;" width="9.371" height="9.371"/><rect x="117.144" y="46.857" style="fill:#333333;" width="23.428" height="9.371"/></g></g></svg></div>
             </div>
 
             <div class="controls" style="margin-top: 20px;">
@@ -501,9 +508,6 @@
         
         // Riferimenti per il drag & drop
         let astronaut = null;
-        let isDragging = false;
-        let offsetX = 0;
-        let offsetY = 0;
         
         // Nomi casuali per i pianeti
         const planetNames = [
@@ -651,48 +655,95 @@
             return result;
         }
 
-        // Sistema drag & drop per l'astronauta
+        // Sistema drag & drop per l'astronauta (Pointer Events — touch + mouse + penna)
         function setupDragDrop() {
             const astronaut = document.getElementById('astronaut');
             const canvasContainer = canvas.parentElement;
-            
-            astronaut.addEventListener('dragstart', (e) => {
+
+            let pointerOffsetX = 0;
+            let pointerOffsetY = 0;
+
+            function onPointerDown(e) {
+                if (e.pointerType === 'mouse' && e.button !== 0) return;
+                e.preventDefault();
+                astronaut.setPointerCapture(e.pointerId);
                 astronaut.classList.add('dragging');
+
                 const rect = astronaut.getBoundingClientRect();
-                offsetX = e.clientX - rect.left;
-                offsetY = e.clientY - rect.top;
-            });
-            
-            astronaut.addEventListener('dragend', (e) => {
+                pointerOffsetX = e.clientX - rect.left;
+                pointerOffsetY = e.clientY - rect.top;
+
+                document.addEventListener('pointermove', onPointerMove, { passive: false });
+                document.addEventListener('pointerup',   onPointerUp);
+                document.addEventListener('pointercancel', onPointerCancel);
+            }
+
+            function onPointerMove(e) {
+                e.preventDefault();
+                const containerRect = canvasContainer.getBoundingClientRect();
+                // Posizione relativa al contenitore canvas
+                let newLeft = e.clientX - containerRect.left - pointerOffsetX;
+                let newTop  = e.clientY - containerRect.top  - pointerOffsetY;
+
+                // Limiti entro il contenitore
+                newLeft = Math.max(0, Math.min(containerRect.width  - 60, newLeft));
+                newTop  = Math.max(0, Math.min(containerRect.height - 60, newTop));
+
+                astronaut.style.left = newLeft + 'px';
+                astronaut.style.top  = newTop  + 'px';
+
+                // Feedback visivo sul canvas
+                if (isOverCanvas(e.clientX, e.clientY)) {
+                    canvas.classList.add('drag-over');
+                } else {
+                    canvas.classList.remove('drag-over');
+                }
+            }
+
+            function onPointerUp(e) {
                 astronaut.classList.remove('dragging');
-                
+                canvas.classList.remove('drag-over');
+                cleanup();
+
                 // Controlla se è stato rilasciato su un pianeta
                 const canvasRect = canvas.getBoundingClientRect();
                 const x = e.clientX - canvasRect.left;
                 const y = e.clientY - canvasRect.top;
-                
-                // Scala per il canvas
                 const scaleX = canvasWidth / canvasRect.width;
                 const scaleY = canvasHeight / canvasRect.height;
                 const dropX = x * scaleX;
                 const dropY = y * scaleY;
-                
+
                 planets.forEach(planet => {
                     const dist = Math.sqrt(
-                        Math.pow(dropX - planet.x, 2) + 
+                        Math.pow(dropX - planet.x, 2) +
                         Math.pow(dropY - planet.y, 2)
                     );
-                    
                     if (dist <= planet.displayRadius) {
                         selectPlanet(planet);
                     }
                 });
-            });
-            
-            // Permetti il drop sul canvas
-            canvasContainer.addEventListener('dragover', (e) => {
-                e.preventDefault();
-            });
+            }
+
+            function onPointerCancel() {
+                astronaut.classList.remove('dragging');
+                canvas.classList.remove('drag-over');
+                cleanup();
+            }
+
+            function cleanup() {
+                document.removeEventListener('pointermove', onPointerMove);
+                document.removeEventListener('pointerup',   onPointerUp);
+                document.removeEventListener('pointercancel', onPointerCancel);
+            }
+
+            function isOverCanvas(clientX, clientY) {
+                const rect = canvas.getBoundingClientRect();
+                return clientX >= rect.left && clientX <= rect.right &&
+                       clientY >= rect.top  && clientY <= rect.bottom;
+            }
+
+            astronaut.addEventListener('pointerdown', onPointerDown);
         }
 
         function selectPlanet(planet) {
